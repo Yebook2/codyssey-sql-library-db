@@ -1,0 +1,18 @@
+-- [Q06] '김민준' 회원의 대여 이력을 도서 분류와 함께 확인한다. (INNER JOIN, 테이블 4개)
+SELECT m.name AS member_name, b.title, c.name AS category_name, r.rented_at, r.returned_at
+FROM member m
+INNER JOIN rental   r ON r.member_id = m.id
+INNER JOIN book     b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE m.name = '김민준'
+ORDER BY r.rented_at;
+
+[실행 결과]
+member_name | title         | category_name | rented_at  | returned_at
+------------+---------------+---------------+------------+------------
+김민준      | 클린 코드     | 컴퓨터        | 2026-08-03 | 2026-08-15
+김민준      | 이펙티브 자바 | 컴퓨터        | 2026-08-20 | 2026-09-01
+김민준      | 1984          | 소설          | 2026-10-05 | 2026-10-18
+김민준      | 사피엔스      | 역사          | 2026-11-16 | 2026-11-27
+김민준      | 클린 코드     | 컴퓨터        | 2026-12-07 | 2026-12-18
+(5행)

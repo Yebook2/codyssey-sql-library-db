@@ -1,0 +1,24 @@
+-- [Q11] 분류별로 반납 완료된 대여의 평균 대여 일수를 확인한다. (AVG, GROUP BY)
+-- [SQLite 전용] julianday() : 두 날짜의 차이를 일수로 계산할 때 사용
+SELECT c.name AS category_name,
+       COUNT(*) AS returned_count,
+       ROUND(AVG(julianday(r.returned_at) - julianday(r.rented_at)), 1) AS avg_days
+FROM rental r
+INNER JOIN book     b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE r.returned_at IS NOT NULL
+GROUP BY c.id, c.name
+ORDER BY avg_days DESC, c.name;
+
+[실행 결과]
+category_name | returned_count | avg_days
+--------------+----------------+---------
+철학          | 1              | 22.0
+소설          | 5              | 14.6
+역사          | 4              | 14.5
+심리          | 1              | 14.0
+자기계발      | 1              | 13.0
+컴퓨터        | 7              | 12.7
+경제          | 1              | 12.0
+과학          | 1              | 12.0
+(8행)

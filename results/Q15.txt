@@ -1,0 +1,28 @@
+-- [Q15] 회원별 대여 조회용 인덱스를 만들고 실행 계획이 바뀌는지 확인한다. (CREATE INDEX)
+-- 적용 이유: 회원의 대여 이력 조회와 조인에 member_id가 자주 쓰이는데, SQLite는 FK에 인덱스를 자동으로 만들지 않는다.
+-- [SQLite 전용] EXPLAIN QUERY PLAN : 실행 계획 확인
+DROP INDEX IF EXISTS idx_rental_member_id;
+
+[실행 결과] 완료
+
+-- 적용 전 (SCAN = 테이블 전체를 읽음)
+EXPLAIN QUERY PLAN SELECT * FROM rental WHERE member_id = 1;
+
+[실행 결과]
+id | parent | notused | detail
+---+--------+---------+------------
+2  | 0      | 216     | SCAN rental
+(1행)
+
+CREATE INDEX idx_rental_member_id ON rental (member_id);
+
+[실행 결과] 완료
+
+-- 적용 후 (SEARCH ... USING INDEX = 인덱스로 필요한 행만 찾음)
+EXPLAIN QUERY PLAN SELECT * FROM rental WHERE member_id = 1;
+
+[실행 결과]
+id | parent | notused | detail
+---+--------+---------+-------------------------------------------------------------
+3  | 0      | 61      | SEARCH rental USING INDEX idx_rental_member_id (member_id=?)
+(1행)

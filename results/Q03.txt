@@ -1,0 +1,19 @@
+-- [Q03] 최근 30일 동안의 대여 기록을 최신순으로 확인한다.
+-- [SQLite 전용] date(날짜, '-30 days') : 날짜 계산 함수
+SELECT id, member_id, book_id, rented_at, status
+FROM rental
+WHERE rented_at >= date('2026-12-25', '-30 days')
+ORDER BY rented_at DESC;
+
+[실행 결과]
+id | member_id | book_id | rented_at  | status
+---+-----------+---------+------------+---------
+28 | 6         | 5       | 2026-12-22 | RENTED
+27 | 2         | 1       | 2026-12-21 | RENTED
+26 | 4         | 8       | 2026-12-17 | RENTED
+25 | 9         | 2       | 2026-12-14 | RENTED
+24 | 3         | 6       | 2026-12-08 | RENTED
+23 | 1         | 1       | 2026-12-07 | RETURNED
+22 | 8         | 13      | 2026-12-02 | RENTED
+21 | 5         | 10      | 2026-11-30 | RENTED
+(8행)

@@ -1,0 +1,5 @@
+-- [B2-3] 이미 등록된 이메일로 회원을 추가한다. -> UNIQUE 에러
+INSERT INTO member (name, email, joined_at)
+VALUES ('김민수', 'minjun@example.com', '2026-12-25');
+
+[에러 발생] UNIQUE constraint failed: member.email

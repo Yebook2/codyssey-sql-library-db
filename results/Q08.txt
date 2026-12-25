@@ -1,0 +1,26 @@
+-- [Q08] 도서가 없는 분류까지 포함해 분류별 도서 목록을 확인한다. (LEFT JOIN)
+SELECT c.name AS category_name, b.title
+FROM category c
+LEFT JOIN book b ON b.category_id = c.id
+ORDER BY c.id, b.id;
+
+[실행 결과]
+category_name | title
+--------------+--------------------
+컴퓨터        | 클린 코드
+컴퓨터        | 이것이 자바다
+컴퓨터        | 이펙티브 자바
+역사          | 사피엔스
+역사          | 총, 균, 쇠
+과학          | 코스모스
+과학          | 이기적 유전자
+소설          | 어린 왕자
+소설          | 데미안
+소설          | 1984
+심리          | 미움받을 용기
+경제          | 넛지
+자기계발      | 아주 작은 습관의 힘
+예술          | 서양미술사
+철학          | 정의란 무엇인가
+여행          | NULL
+(16행)

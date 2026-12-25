@@ -1,0 +1,12 @@
+-- [Q02] 저자 이름이 '리처드'로 시작하는 도서를 검색한다. (LIKE)
+SELECT book_code, title, author
+FROM book
+WHERE author LIKE '리처드%'
+ORDER BY title;
+
+[실행 결과]
+book_code | title         | author
+----------+---------------+--------------
+B-0012    | 넛지          | 리처드 탈러
+B-0007    | 이기적 유전자 | 리처드 도킨스
+(2행)

@@ -1,0 +1,21 @@
+-- [B2-4] 해결: 존재하는 회원(10)으로 바꾸면 등록된다. (확인 후 원래대로 되돌린다)
+INSERT INTO rental (member_id, book_id, rented_at, due_date)
+VALUES (10, 7, '2026-12-25', '2027-01-08');
+
+[실행 결과] 1행 변경됨
+
+SELECT m.name AS member_name, b.title, r.rented_at, r.status
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book   b ON b.id = r.book_id
+WHERE r.member_id = 10;
+
+[실행 결과]
+member_name | title         | rented_at  | status
+------------+---------------+------------+-------
+한유나      | 이기적 유전자 | 2026-12-25 | RENTED
+(1행)
+
+DELETE FROM rental WHERE member_id = 10;
+
+[실행 결과] 1행 변경됨

@@ -1,0 +1,5 @@
+샘플 데이터 입력 직후 테이블별 행 수
+category: 10행
+member: 12행
+book: 15행
+rental: 28행

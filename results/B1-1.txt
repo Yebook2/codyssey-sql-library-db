@@ -1,0 +1,19 @@
+-- [B1-1] JOIN 방식: 같은 회원이 여러 번 빌리면 행이 중복되므로 DISTINCT가 필요하다.
+SELECT DISTINCT m.id, m.name
+FROM member m
+INNER JOIN rental   r ON r.member_id = m.id
+INNER JOIN book     b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = '컴퓨터'
+ORDER BY m.id;
+
+[실행 결과]
+id | name
+---+-------
+1  | 김민준
+2  | 이서연
+4  | 최지우
+5  | 정하준
+8  | 윤채원
+9  | 임시우
+(6행)

@@ -1,0 +1,14 @@
+-- [Q10] 회원별로 확정된 연체료 합계를 큰 순으로 확인한다. (SUM, GROUP BY)
+SELECT m.name AS member_name, SUM(r.late_fee) AS total_late_fee
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+GROUP BY m.id, m.name
+HAVING SUM(r.late_fee) > 0
+ORDER BY total_late_fee DESC;
+
+[실행 결과]
+member_name | total_late_fee
+------------+---------------
+박도윤      | 1800
+정하준      | 900
+(2행)

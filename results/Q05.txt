@@ -1,0 +1,19 @@
+-- [Q05] 아직 반납되지 않은 책과 빌려 간 회원을 반납 예정일 순으로 확인한다. (INNER JOIN)
+SELECT b.title, m.name AS member_name, r.rented_at, r.due_date
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book   b ON b.id = r.book_id
+WHERE r.returned_at IS NULL
+ORDER BY r.due_date;
+
+[실행 결과]
+title               | member_name | rented_at  | due_date
+--------------------+-------------+------------+-----------
+1984                | 정하준      | 2026-11-30 | 2026-12-14
+아주 작은 습관의 힘 | 윤채원      | 2026-12-02 | 2026-12-16
+코스모스            | 박도윤      | 2026-12-08 | 2026-12-22
+이것이 자바다       | 임시우      | 2026-12-14 | 2026-12-28
+어린 왕자           | 최지우      | 2026-12-17 | 2026-12-31
+클린 코드           | 이서연      | 2026-12-21 | 2027-01-04
+총, 균, 쇠          | 강수아      | 2026-12-22 | 2027-01-05
+(7행)

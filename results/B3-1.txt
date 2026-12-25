@@ -1,0 +1,16 @@
+-- [B3-1] 지표 1. 월별 대여 건수 추이
+-- [SQLite 전용] strftime('%Y-%m', 날짜) : 연-월 추출
+SELECT strftime('%Y-%m', rented_at) AS month, COUNT(*) AS rental_count
+FROM rental
+GROUP BY strftime('%Y-%m', rented_at)
+ORDER BY month;
+
+[실행 결과]
+month   | rental_count
+--------+-------------
+2026-08 | 4
+2026-09 | 5
+2026-10 | 6
+2026-11 | 6
+2026-12 | 7
+(5행)

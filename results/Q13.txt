@@ -1,0 +1,40 @@
+-- [Q13] 반납 기한이 지났는데 반납되지 않은 대여를 연체(OVERDUE) 상태로 바꾼다. (UPDATE)
+-- 수정 전
+SELECT id, due_date, returned_at, status
+FROM rental WHERE returned_at IS NULL ORDER BY id;
+
+[실행 결과]
+id | due_date   | returned_at | status
+---+------------+-------------+-------
+21 | 2026-12-14 | NULL        | RENTED
+22 | 2026-12-16 | NULL        | RENTED
+24 | 2026-12-22 | NULL        | RENTED
+25 | 2026-12-28 | NULL        | RENTED
+26 | 2026-12-31 | NULL        | RENTED
+27 | 2027-01-04 | NULL        | RENTED
+28 | 2027-01-05 | NULL        | RENTED
+(7행)
+
+UPDATE rental
+SET status = 'OVERDUE'
+WHERE returned_at IS NULL
+  AND status = 'RENTED'
+  AND due_date < '2026-12-25';
+
+[실행 결과] 3행 변경됨
+
+-- 수정 후
+SELECT id, due_date, returned_at, status
+FROM rental WHERE returned_at IS NULL ORDER BY id;
+
+[실행 결과]
+id | due_date   | returned_at | status
+---+------------+-------------+--------
+21 | 2026-12-14 | NULL        | OVERDUE
+22 | 2026-12-16 | NULL        | OVERDUE
+24 | 2026-12-22 | NULL        | OVERDUE
+25 | 2026-12-28 | NULL        | RENTED
+26 | 2026-12-31 | NULL        | RENTED
+27 | 2027-01-04 | NULL        | RENTED
+28 | 2027-01-05 | NULL        | RENTED
+(7행)

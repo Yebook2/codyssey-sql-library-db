@@ -1,0 +1,19 @@
+-- [B3-3] 지표 3. 회원별 연체율 (늦게 반납했거나, 기한이 지나도록 미반납한 비율)
+SELECT m.name AS member_name,
+       COUNT(*) AS rental_count,
+       SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-25') > r.due_date THEN 1 ELSE 0 END) AS late_count,
+       ROUND(100.0 * SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-25') > r.due_date THEN 1 ELSE 0 END)
+             / COUNT(*), 1) AS late_rate_percent
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+GROUP BY m.id, m.name
+HAVING SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-25') > r.due_date THEN 1 ELSE 0 END) > 0
+ORDER BY late_rate_percent DESC, m.name;
+
+[실행 결과]
+member_name | rental_count | late_count | late_rate_percent
+------------+--------------+------------+------------------
+박도윤      | 4            | 4          | 100.0
+정하준      | 3            | 3          | 100.0
+윤채원      | 2            | 1          | 50.0
+(3행)

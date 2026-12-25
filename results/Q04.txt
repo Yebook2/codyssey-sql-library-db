@@ -1,0 +1,15 @@
+-- [Q04] 가장 최근에 가입한 회원 5명을 확인한다. (LIMIT)
+SELECT name, email, joined_at
+FROM member
+ORDER BY joined_at DESC
+LIMIT 5;
+
+[실행 결과]
+name   | email               | joined_at
+-------+---------------------+-----------
+오지호 | jiho@example.com    | 2026-11-19
+한유나 | yuna@example.com    | 2026-10-05
+임시우 | siwoo@example.com   | 2026-09-10
+윤채원 | chaewon@example.com | 2026-08-24
+조은우 | eunwoo@example.com  | 2026-07-01
+(5행)

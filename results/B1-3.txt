@@ -1,0 +1,13 @@
+-- [B1-3] JOIN에서 DISTINCT를 빼면 몇 행이 나오는지 확인한다.
+SELECT COUNT(*) AS rows_without_distinct, COUNT(DISTINCT m.id) AS actual_members
+FROM member m
+INNER JOIN rental   r ON r.member_id = m.id
+INNER JOIN book     b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = '컴퓨터';
+
+[실행 결과]
+rows_without_distinct | actual_members
+----------------------+---------------
+9                     | 6
+(1행)

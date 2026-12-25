@@ -1,0 +1,28 @@
+-- [Q14] 탈퇴를 신청했고 대여 기록이 없는 회원을 삭제한다. (DELETE)
+-- 삭제 전
+SELECT COUNT(*) AS member_count,
+       SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) AS inactive_count
+FROM member;
+
+[실행 결과]
+member_count | inactive_count
+-------------+---------------
+12           | 1
+(1행)
+
+DELETE FROM member
+WHERE is_active = 0
+  AND NOT EXISTS (SELECT 1 FROM rental r WHERE r.member_id = member.id);
+
+[실행 결과] 1행 변경됨
+
+-- 삭제 후
+SELECT COUNT(*) AS member_count,
+       SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) AS inactive_count
+FROM member;
+
+[실행 결과]
+member_count | inactive_count
+-------------+---------------
+11           | 0
+(1행)

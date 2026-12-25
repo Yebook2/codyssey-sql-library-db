@@ -1,0 +1,18 @@
+-- [Q09] 3회 이상 대여한 회원의 대여 횟수를 많은 순으로 확인한다. (COUNT, GROUP BY, HAVING)
+SELECT m.name AS member_name, COUNT(*) AS rental_count
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+GROUP BY m.id, m.name
+HAVING COUNT(*) >= 3
+ORDER BY rental_count DESC, m.name;
+
+[실행 결과]
+member_name | rental_count
+------------+-------------
+김민준      | 5
+박도윤      | 4
+이서연      | 4
+강수아      | 3
+정하준      | 3
+최지우      | 3
+(6행)

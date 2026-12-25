@@ -1,0 +1,15 @@
+-- [Q12] 대여 기록이 한 번도 없는 회원을 찾는다. (NOT EXISTS 서브쿼리)
+SELECT m.id, m.name, m.joined_at, m.is_active
+FROM member m
+WHERE NOT EXISTS (
+    SELECT 1 FROM rental r WHERE r.member_id = m.id
+)
+ORDER BY m.id;
+
+[실행 결과]
+id | name   | joined_at  | is_active
+---+--------+------------+----------
+10 | 한유나 | 2026-10-05 | 1
+11 | 오지호 | 2026-11-19 | 1
+12 | 서다은 | 2026-04-30 | 0
+(3행)
