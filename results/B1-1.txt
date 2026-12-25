@@ -1,4 +1,4 @@
--- [B1-1] JOIN 방식: 같은 회원이 여러 번 빌리면 행이 중복되므로 DISTINCT가 필요하다.
+-- [B1-1] JOIN으로 풀기. 여러 번 빌린 회원은 여러 줄 나와서 DISTINCT를 붙였다.
 SELECT DISTINCT m.id, m.name
 FROM member m
 INNER JOIN rental   r ON r.member_id = m.id

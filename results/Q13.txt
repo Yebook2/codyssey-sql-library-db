@@ -1,5 +1,5 @@
--- [Q13] 반납 기한이 지났는데 반납되지 않은 대여를 연체(OVERDUE) 상태로 바꾼다. (UPDATE)
--- 수정 전
+-- [Q13] 기한이 지났는데 반납 안 된 대여를 OVERDUE로 바꾼다. (UPDATE)
+-- 바꾸기 전
 SELECT id, due_date, returned_at, status
 FROM rental WHERE returned_at IS NULL ORDER BY id;
 
@@ -23,7 +23,7 @@ WHERE returned_at IS NULL
 
 [실행 결과] 3행 변경됨
 
--- 수정 후
+-- 바꾼 후
 SELECT id, due_date, returned_at, status
 FROM rental WHERE returned_at IS NULL ORDER BY id;
 

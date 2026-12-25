@@ -1,4 +1,7 @@
--- [Q12] 대여 기록이 한 번도 없는 회원을 찾는다. (NOT EXISTS 서브쿼리)
+-- [Q12] 한 번도 빌린 적 없는 회원을 찾는다. (서브쿼리)
+-- 1) 회원을 한 명씩 보면서
+-- 2) 안쪽 쿼리로 그 회원의 대여 기록이 있는지 확인하고
+-- 3) NOT EXISTS니까 기록이 없는 회원만 남는다.
 SELECT m.id, m.name, m.joined_at, m.is_active
 FROM member m
 WHERE NOT EXISTS (

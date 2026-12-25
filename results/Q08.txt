@@ -1,4 +1,4 @@
--- [Q08] 도서가 없는 분류까지 포함해 분류별 도서 목록을 확인한다. (LEFT JOIN)
+-- [Q08] 분류별 책 목록을 본다. 책이 없는 '여행'도 나와야 해서 LEFT JOIN을 썼다.
 SELECT c.name AS category_name, b.title
 FROM category c
 LEFT JOIN book b ON b.category_id = c.id

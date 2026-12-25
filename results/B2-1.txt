@@ -1,4 +1,4 @@
--- [B2-1] 존재하지 않는 회원(999)으로 대여를 등록한다. -> FK 에러
+-- [B2-1] 없는 회원(999번)으로 대여를 넣어 본다. FK 에러가 난다.
 INSERT INTO rental (member_id, book_id, rented_at, due_date)
 VALUES (999, 7, '2026-12-25', '2027-01-08');
 

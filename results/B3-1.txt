@@ -1,5 +1,5 @@
--- [B3-1] 지표 1. 월별 대여 건수 추이
--- [SQLite 전용] strftime('%Y-%m', 날짜) : 연-월 추출
+-- [B3-1] 월별 대여 건수
+-- SQLite 전용: strftime('%Y-%m', 날짜)로 연-월만 뽑는다.
 SELECT strftime('%Y-%m', rented_at) AS month, COUNT(*) AS rental_count
 FROM rental
 GROUP BY strftime('%Y-%m', rented_at)

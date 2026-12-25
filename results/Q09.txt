@@ -1,4 +1,4 @@
--- [Q09] 3회 이상 대여한 회원의 대여 횟수를 많은 순으로 확인한다. (COUNT, GROUP BY, HAVING)
+-- [Q09] 3번 이상 빌린 회원을 많이 빌린 순으로 본다. (COUNT, GROUP BY, HAVING)
 SELECT m.name AS member_name, COUNT(*) AS rental_count
 FROM rental r
 INNER JOIN member m ON m.id = r.member_id

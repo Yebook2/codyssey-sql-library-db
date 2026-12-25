@@ -1,4 +1,4 @@
--- [Q02] 저자 이름이 '리처드'로 시작하는 도서를 검색한다. (LIKE)
+-- [Q02] 이름이 '리처드'로 시작하는 저자의 책을 찾는다. (LIKE)
 SELECT book_code, title, author
 FROM book
 WHERE author LIKE '리처드%'

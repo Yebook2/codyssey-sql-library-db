@@ -1,4 +1,4 @@
--- [B3-2] 지표 2. 가장 많이 대여된 도서 TOP 5
+-- [B3-2] 많이 빌려 간 책 TOP 5
 SELECT b.title, c.name AS category_name, COUNT(*) AS rental_count
 FROM rental r
 INNER JOIN book     b ON b.id = r.book_id

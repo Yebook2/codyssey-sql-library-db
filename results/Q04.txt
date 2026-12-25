@@ -1,4 +1,4 @@
--- [Q04] 가장 최근에 가입한 회원 5명을 확인한다. (LIMIT)
+-- [Q04] 최근에 가입한 회원 5명을 본다. (LIMIT)
 SELECT name, email, joined_at
 FROM member
 ORDER BY joined_at DESC

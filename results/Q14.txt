@@ -1,5 +1,5 @@
--- [Q14] 탈퇴를 신청했고 대여 기록이 없는 회원을 삭제한다. (DELETE)
--- 삭제 전
+-- [Q14] 탈퇴를 신청했고 빌린 기록도 없는 회원을 지운다. (DELETE)
+-- 지우기 전
 SELECT COUNT(*) AS member_count,
        SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) AS inactive_count
 FROM member;
@@ -16,7 +16,7 @@ WHERE is_active = 0
 
 [실행 결과] 1행 변경됨
 
--- 삭제 후
+-- 지운 후
 SELECT COUNT(*) AS member_count,
        SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) AS inactive_count
 FROM member;

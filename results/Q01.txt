@@ -1,4 +1,4 @@
--- [Q01] 2010년 이후에 나온 도서를 최신순으로 확인한다. (WHERE, ORDER BY)
+-- [Q01] 2010년 이후에 나온 책을 최신순으로 본다. (WHERE, ORDER BY)
 SELECT title, author, published_year
 FROM book
 WHERE published_year >= 2010

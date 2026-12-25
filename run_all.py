@@ -1,9 +1,11 @@
-"""DB를 새로 만들고 모든 SQL을 실행해 results/ 폴더에 결과를 저장한다.
+"""SQL을 처음부터 전부 실행하고 결과를 results/ 폴더에 저장한다.
 
-사용법: python run_all.py   (Python 3 기본 라이브러리만 사용)
+python run_all.py        전체 실행
+python run_all.py Q05    전체를 실행하고 Q05 결과를 화면에도 출력
 """
 import re
 import sqlite3
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -58,6 +60,7 @@ def run_block(conn, sql):
 
 
 def main():
+    target = sys.argv[1] if len(sys.argv) > 1 else None
     DB.unlink(missing_ok=True)
     RESULTS.mkdir(exist_ok=True)
     conn = sqlite3.connect(DB, isolation_level=None)
@@ -76,8 +79,12 @@ def main():
         for block in parts[1:]:
             name = re.match(r"-- \[([^\]]+)\]", block).group(1)
             block = re.split(r"(?m)^-- -{5,}", block)[0]  # 다음 구역 제목은 제외
-            (RESULTS / f"{name}.txt").write_text(run_block(conn, block), encoding="utf-8")
-            print(f"{name} 저장")
+            result = run_block(conn, block)
+            (RESULTS / f"{name}.txt").write_text(result, encoding="utf-8")
+            if target is None:
+                print(f"{name} 저장")
+            elif target == name:
+                print(result)
     conn.close()
 
 

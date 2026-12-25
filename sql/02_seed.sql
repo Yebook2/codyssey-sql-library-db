@@ -1,16 +1,14 @@
--- =====================================================================
--- 샘플 데이터 입력 스크립트 (01_schema.sql 실행 직후에 한 번 실행)
--- 부모 테이블(category, member) -> book -> rental 순서로 입력한다.
--- 모든 데이터의 기준일(오늘)은 2026-12-25로 가정한다.
--- =====================================================================
-PRAGMA foreign_keys = ON;  -- [SQLite 전용]
+-- 샘플 데이터 넣기. 01_schema.sql 다음에 한 번만 실행한다.
+-- FK가 걸려 있어서 부모인 category, member를 먼저 넣고 book, rental 순서로 간다.
+-- 오늘 날짜는 2026-12-25라고 가정했다.
+PRAGMA foreign_keys = ON;  -- SQLite 전용
 
--- 분류 10행 ('여행'은 일부러 도서가 없는 분류로 둔다)
+-- 분류 10행. LEFT JOIN 확인용으로 '여행'에는 책을 안 넣었다.
 INSERT INTO category (id, name) VALUES
 (1, '컴퓨터'), (2, '역사'), (3, '과학'), (4, '소설'), (5, '심리'),
 (6, '경제'), (7, '자기계발'), (8, '예술'), (9, '철학'), (10, '여행');
 
--- 회원 12행 (10~12번은 대여 기록이 없고, 12번은 탈퇴 신청 상태)
+-- 회원 12행. 10~12번은 아직 빌린 적이 없고 12번은 탈퇴를 신청한 회원이다.
 INSERT INTO member (id, name, email, joined_at, is_active) VALUES
 (1,  '김민준', 'minjun@example.com',  '2026-03-02', 1),
 (2,  '이서연', 'seoyeon@example.com', '2026-03-05', 1),
@@ -25,7 +23,7 @@ INSERT INTO member (id, name, email, joined_at, is_active) VALUES
 (11, '오지호', 'jiho@example.com',    '2026-11-19', 1),
 (12, '서다은', 'daeun@example.com',   '2026-04-30', 0);
 
--- 도서 15행
+-- 도서 15행. 7, 9, 14번은 대여된 적이 없다.
 INSERT INTO book (id, category_id, book_code, title, author, published_year) VALUES
 (1,  1, 'B-0001', '클린 코드',           '로버트 C. 마틴',   2008),
 (2,  1, 'B-0002', '이것이 자바다',       '신용권',           2015),
@@ -44,7 +42,7 @@ INSERT INTO book (id, category_id, book_code, title, author, published_year) VAL
 (15, 9, 'B-0015', '정의란 무엇인가',     '마이클 샌델',      2009);
 
 -- 대여 기록 28행
--- 21, 22, 24번은 기한이 지났지만 아직 RENTED 상태다. (03_queries.sql의 Q13에서 갱신)
+-- 21, 22, 24번은 기한이 지났는데 아직 RENTED다. Q13에서 OVERDUE로 바꾼다.
 INSERT INTO rental (id, member_id, book_id, rented_at, due_date, returned_at, late_fee, status) VALUES
 (1,  1, 1,  '2026-08-03', '2026-08-17', '2026-08-15', 0,   'RETURNED'),
 (2,  2, 8,  '2026-08-05', '2026-08-19', '2026-08-19', 0,   'RETURNED'),

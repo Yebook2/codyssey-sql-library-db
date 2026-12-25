@@ -1,4 +1,4 @@
--- [B2-3] 이미 등록된 이메일로 회원을 추가한다. -> UNIQUE 에러
+-- [B2-3] 이미 있는 이메일로 회원을 추가해 본다. UNIQUE 에러가 난다.
 INSERT INTO member (name, email, joined_at)
 VALUES ('김민수', 'minjun@example.com', '2026-12-25');
 

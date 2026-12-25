@@ -1,4 +1,4 @@
--- [Q05] 아직 반납되지 않은 책과 빌려 간 회원을 반납 예정일 순으로 확인한다. (INNER JOIN)
+-- [Q05] 아직 반납 안 된 책을 누가 빌려 갔는지, 반납일이 빠른 순으로 본다. (INNER JOIN)
 SELECT b.title, m.name AS member_name, r.rented_at, r.due_date
 FROM rental r
 INNER JOIN member m ON m.id = r.member_id

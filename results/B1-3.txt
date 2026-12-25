@@ -1,4 +1,4 @@
--- [B1-3] JOIN에서 DISTINCT를 빼면 몇 행이 나오는지 확인한다.
+-- [B1-3] DISTINCT를 빼면 몇 줄이 나오는지 세어 봤다.
 SELECT COUNT(*) AS rows_without_distinct, COUNT(DISTINCT m.id) AS actual_members
 FROM member m
 INNER JOIN rental   r ON r.member_id = m.id

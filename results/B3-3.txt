@@ -1,4 +1,7 @@
--- [B3-3] 지표 3. 회원별 연체율 (늦게 반납했거나, 기한이 지나도록 미반납한 비율)
+-- [B3-3] 회원별 연체율. 늦게 반납한 것과 기한이 지났는데 아직 안 돌려준 것을 둘 다 연체로 셌다.
+-- 1) 반납일이 NULL이면 COALESCE로 오늘 날짜를 대신 넣고
+-- 2) 그 날짜가 due_date보다 늦으면 1, 아니면 0으로 바꾼 다음
+-- 3) 회원별로 더해서 전체 대여 횟수로 나눈다.
 SELECT m.name AS member_name,
        COUNT(*) AS rental_count,
        SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-25') > r.due_date THEN 1 ELSE 0 END) AS late_count,
